@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crafted Sounds Royalties</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="Crafted Sounds Royalties">
+<meta property="og:site_name" content="Door Split">
+<link rel="icon" type="image/png" href="https://lh3.googleusercontent.com/d/1bBzoSLRZa-zSPkq7gvKKkv4fyH6J4F_4=s512?format=.png">
+<link rel="apple-touch-icon" href="https://lh3.googleusercontent.com/d/1bBzoSLRZa-zSPkq7gvKKkv4fyH6J4F_4=s512?format=.png">
+<style>
+html,body{margin:0;height:100%;background:#fff;color:#000;font:17px/1.5 Helvetica,Arial,sans-serif}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#fff}
+p{margin:0;padding:32px 24px;max-width:36em}
+</style>
+</head>
+<body>
+<p id="say">Opening your royalties…</p>
+<script>
+// Only a frame. The app, the books and every private code live in Google, not here.
+const ARTIST = 'https://script.google.com/macros/s/AKfycbwJiW5-20JcO_de5ncVtUxpWZjN6b6bJI_KEV9Qw2RiWVFEg-KpnL6Nwr4hX0LE3uay/exec';
+const LABEL = 'https://script.google.com/a/macros/craftedsounds.net/s/AKfycbzODR-7nzgy7TSwTcUrhkeFFNxZcr4-UcGEwvBSUIKulph6kxbQWXhNhK9eb71o-Zce/exec';
+const code = location.hash.slice(1), say = document.getElementById('say');
+if (/^[a-f0-9]{64}$/.test(code)) {
+  const f = document.createElement('iframe');
+  f.title = 'Royalty statement'; f.allow = 'clipboard-write'; f.src = ARTIST + '?a=' + code;
+  f.style.background = 'transparent'; f.onload = () => { say.hidden = true; };
+  document.body.append(f);
+} else if (code) say.textContent = 'This link is not complete. Open the full link you were sent, or ask Crafted Sounds for a new one.';
+else { say.textContent = 'Opening the Crafted Sounds sign-in…'; location.replace(LABEL); }
+addEventListener('hashchange', () => location.reload());
+</script>
+<noscript><p>Turn on JavaScript to open this page.</p></noscript>
+</body>
+</html>
